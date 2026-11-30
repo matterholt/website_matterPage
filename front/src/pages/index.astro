@@ -1,39 +1,57 @@
 ---
 import Base from "@layouts/Base.astro";
-import SectionBlurb from "@layouts/SectionBlurb.astro";
 import Text from "../components/base/text/Text.astro";
-import LinkTo from "../components/base/linkTo/LinkTo.astro";
-import CurrentCareerPosition from "../components/custom/CurrentCareerPosition.astro";
-// import JobAccomplishments from "../components/custom/JobAccomplishments.astro";
-
-import Section from "../layouts/component/Section.astro";
+const allPosts = Object.values(
+  import.meta.glob("../content/articles/*.md", { eager: true }),
+);
 ---
 
 <Base title="Matterholt">
   <div class="mainContent_layout" slot="mainContent">
-    <Text tag="h4">
-      17 years of experience validating automotive chassis and suspension
-      components,Built and reviewed finite element models in HyperMesh;
-      performed durability analysis in Abaqus, stiffness and NVH (noise,
-      vibration and harshness) analysis in Nastran, and worked on a full body
-      crash simulation with LS-DYNA.
-    </Text>
-    <Text tag="h4">
-      A software developer with over 4 years of professional development, user
-      interfaces using JavaScript, TypeScript, and Vue.js, emphasizing
-      performance, maintainability, and code organization to support
-      contributions from other developers
-    </Text>
-    <Text tag="p">
-      Started with writing Python script and automations for collecting results
-      and generating reports. Specialized in Front end development to build user
-      intuitive UI's for data collections projects. Used HTML/CSS, along with
-      React and Vue, and Svealte. Used Node with Typescripts for backend and
-      general scripting for projects. I bring the same precision and
-      problem-solving discipline from engineering to every project.
-      Stack-agnostic and adaptable, seeking a role where I can take ownership of
-      a project and work alongside a team to deliver results.
-    </Text>
+    <div>
+      <Text tag="h4"> As An Software developer </Text>
+      <Text tag="p">
+        A software developer with over 4 years of professional development, user
+        interfaces using JavaScript, TypeScript, and Vue.js, emphasizing
+        performance, maintainability, and code organization to support
+        contributions from other developers
+      </Text>
+    </div>
+    <div>
+      <Text tag="h4"> Validation Engineer </Text>
+      <Text tag="p">
+        17 years of experience validating automotive chassis and suspension
+        components,Built and reviewed finite element models in HyperMesh;
+        performed durability analysis in Abaqus, stiffness and NVH (noise,
+        vibration and harshness) analysis in Nastran, and worked on a full body
+        crash simulation with LS-DYNA.
+      </Text>
+    </div>
+    <div class="outline">
+      <Text tag="h4"> My Start in Coding </Text>
+      <Text tag="p">
+        Started with writing Python script and automations for collecting
+        results and generating reports. Specialized in Front end development to
+        build user intuitive UI's for data collections projects. Used HTML/CSS,
+        along with React and Vue, and Svealte. Used Node with Typescripts for
+        backend and general scripting for projects. I bring the same precision
+        and problem-solving discipline from engineering to every project.
+        Stack-agnostic and adaptable, seeking a role where I can take ownership
+        of a project and work alongside a team to deliver results.
+      </Text>
+    </div>
+    <div>
+      <Text tag="h3">Some Thoughts</Text>
+      <ul>
+        {
+          allPosts.map((post: any) => (
+            <li>
+              <a href={post.url}>{post.frontmatter.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </Base>
 <style>
