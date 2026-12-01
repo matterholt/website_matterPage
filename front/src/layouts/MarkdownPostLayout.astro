@@ -1,0 +1,20 @@
+---
+import "../styles/global.css";
+import Box from "@components/base/box/Box.astro";
+const { frontmatter } = Astro.props;
+---
+
+<meta charset="utf-8" />
+
+<body>
+  <main class="flex flex-col items-center gap-10">
+    <h1>{frontmatter.title}</h1>
+    <a href="/">Back Home</a>
+
+    <Box>
+      <div class="flex flex-col gap-2">
+        <slot />
+      </div>
+    </Box>
+  </main>
+</body>

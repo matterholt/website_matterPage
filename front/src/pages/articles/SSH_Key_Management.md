@@ -16,16 +16,23 @@ Going to follow the Github tutorial but with some extra commands.
 
 creating keys for ssh for Github
 
-1. generate key `ssh-keygen -t ed25519 -C "youremail@example.com" -f ~/.ssh/id_ed25519_github`
-2. copy internal file: `pbcopy < ~/.ssh/id_ed25519_github.pub`
+1. generate key
+
+   `ssh-keygen -t ed25519 -C "youremail@example.com" -f ~/.ssh/id_ed25519_github`
+
+2. copy internal file:
+
+   `pbcopy < ~/.ssh/id_ed25519_github.pub`
+
 3. Do the GitHub thing where you put the public keys
 
 Now We've been through the process once we can some what repeat step 1 something like
+
 `ssh-keygen -t ed25519 -C "youremail@example.com" -f ~/.ssh/id_ed25519_homeserver`
 
 ## Setting up config
 
-before we are able to make a connections we will need to set up a config file as such
+Before we are able to make a connections we will need to set up a config file as such
 
 ```
 # ~/.ssh/config
@@ -61,4 +68,3 @@ It will still ask for the pass phrase every git action, to avoid it we are going
 `ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github`
 
 check the connection again and hopefully it all worked out for you.
-

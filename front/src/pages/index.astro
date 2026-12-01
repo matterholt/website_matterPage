@@ -1,23 +1,24 @@
 ---
 import Base from "@layouts/Base.astro";
 import Text from "../components/base/text/Text.astro";
+import Box from "@components/base/box/Box.astro";
 const allPosts = Object.values(
-  import.meta.glob("../content/articles/*.md", { eager: true }),
+  import.meta.glob("../pages/articles/*.md", { eager: true }),
 );
 ---
 
 <Base title="Matterholt">
-  <div class="mainContent_layout" slot="mainContent">
-    <div>
-      <Text tag="h4"> As An Software developer </Text>
+  <div class="flex flex-col items-center gap-10" slot="mainContent">
+    <Box>
+      <Text tag="h4">Software Developer </Text>
       <Text tag="p">
         A software developer with over 4 years of professional development, user
         interfaces using JavaScript, TypeScript, and Vue.js, emphasizing
         performance, maintainability, and code organization to support
         contributions from other developers
       </Text>
-    </div>
-    <div>
+    </Box>
+    <Box>
       <Text tag="h4"> Validation Engineer </Text>
       <Text tag="p">
         17 years of experience validating automotive chassis and suspension
@@ -26,8 +27,9 @@ const allPosts = Object.values(
         vibration and harshness) analysis in Nastran, and worked on a full body
         crash simulation with LS-DYNA.
       </Text>
-    </div>
-    <div class="outline">
+    </Box>
+
+    <Box>
       <Text tag="h4"> My Start in Coding </Text>
       <Text tag="p">
         Started with writing Python script and automations for collecting
@@ -39,8 +41,8 @@ const allPosts = Object.values(
         Stack-agnostic and adaptable, seeking a role where I can take ownership
         of a project and work alongside a team to deliver results.
       </Text>
-    </div>
-    <div>
+    </Box>
+    <Box>
       <Text tag="h3">Some Thoughts</Text>
       <ul>
         {
@@ -51,13 +53,20 @@ const allPosts = Object.values(
           ))
         }
       </ul>
-    </div>
+    </Box>
+    <Box>
+      <Text tag="h4">Codeing Projects</Text>
+
+      <ul>
+        <li>
+          <Text tag="h5">Front end React application</Text>
+          <Text tag="p">
+            I would go to a used book store and got into looking for classic
+            litature books for a dollar. I would check once a weeek
+          </Text>
+          <a href="https://github.com/matterholt/app_bookHunt">Repo</a>
+        </li>
+      </ul>
+    </Box>
   </div>
 </Base>
-<style>
-  .mainContent_layout {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-</style>
